@@ -58,6 +58,9 @@ public class IdempotencyProperties {
     /** Request header carrying the client-supplied idempotency key, when {@code @Idempotent#keyHeader()} is not set. */
     private String headerName = "Idempotency-Key";
 
+    /** Response header telling if the response refer to a request already processed  (is a replay). */
+    private String replayHeaderName = "Idempotent-Replay";
+
     /** Reject requests with no idempotency key instead of passing them through. */
     private boolean requireKey = false;
 
@@ -167,6 +170,10 @@ public class IdempotencyProperties {
     public void setHeaderName(String headerName) {
         this.headerName = headerName;
     }
+
+    public String getReplayHeaderName() { return replayHeaderName; }
+
+    public void setReplayHeaderName(String replayHeaderName) { this.replayHeaderName = replayHeaderName; }
 
     public boolean isRequireKey() {
         return requireKey;
