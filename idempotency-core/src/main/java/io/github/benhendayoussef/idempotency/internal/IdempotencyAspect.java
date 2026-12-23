@@ -59,7 +59,6 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 public class IdempotencyAspect implements Ordered {
 
     private static final Logger log = LoggerFactory.getLogger(IdempotencyAspect.class);
-    private static final String REPLAY_HEADER = "Idempotent-Replay";
     private static final String ERROR_PAYLOAD_TYPE = "__error__";
     private static final Duration MAX_BACKOFF = Duration.ofMillis(400);
     private static final Pattern SIMPLE_DURATION = Pattern.compile("(?i)^(\\d+)\\s*(ms|s|m|h|d)$");
@@ -594,7 +593,7 @@ public class IdempotencyAspect implements Ordered {
     private void markReplayHeader() {
         RequestAttributes attrs = RequestContextHolder.getRequestAttributes();
         if (attrs instanceof ServletRequestAttributes sra && sra.getResponse() != null) {
-            sra.getResponse().setHeader(REPLAY_HEADER, "true");
+            sra.getResponse().setHeader(props.getReplayHeaderName(), "true");
         }
     }
 

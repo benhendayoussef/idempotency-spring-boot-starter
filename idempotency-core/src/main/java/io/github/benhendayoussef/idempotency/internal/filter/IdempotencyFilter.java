@@ -239,7 +239,7 @@ public class IdempotencyFilter extends OncePerRequestFilter implements Ordered {
         CapturedResponse captured = payloadMapper.readValue(record.payload(), CapturedResponse.class);
         response.setStatus(captured.status());
         captured.headers().forEach((name, values) -> values.forEach(v -> response.addHeader(name, v)));
-        response.setHeader("Idempotent-Replay", "true");
+        response.setHeader(props.getReplayHeaderName(), "true");
         byte[] body = Base64.getDecoder().decode(captured.body());
         if (body.length > 0) {
             // Content-Length is set explicitly rather than left to the container: the replayed body

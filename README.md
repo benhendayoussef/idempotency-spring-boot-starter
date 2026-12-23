@@ -43,7 +43,7 @@ curl -X POST localhost:8080/orders -H "Idempotency-Key: $(uuidgen)" -d '{"amount
 ```
 
 Done. Run the same `curl` command again with the same key and you get the same response back,
-with an `Idempotent-Replay: true` header, and the handler does not execute a second time.
+with the header defined by the property `idempotency.replay-header-name` (default `Idempotent-Replay`) set to `true`, and the handler does not execute a second time.
 
 See [`samples/sample-orders-api`](samples/sample-orders-api) for a runnable demo
 (`docker compose up -d && ./gradlew :samples:sample-orders-api:bootRun`, then `./demo.sh`).
@@ -146,6 +146,7 @@ a silent execution of the wrong payload.
 | `idempotency.default-ttl` | `24h` | How long a **completed response** stays replayable. Overridable per-endpoint via `@Idempotent(ttl = "...")` |
 | `idempotency.claim-ttl` | `5m` | How long an **in-flight claim** is held before the holder is presumed dead. Must exceed your slowest handler — [see below](#the-two-ttls) |
 | `idempotency.header-name` | `Idempotency-Key` | Overridable via `@Idempotent(keyHeader = "...")` |
+| `idempotency.replay-header-name` | `Idempotent-Replay` | Response header telling if the response refer to a request already processed (is a replay)|
 | `idempotency.require-key` | `false` | `true` rejects keyless requests with 400 instead of passing them through |
 | `idempotency.on-conflict` | `wait` | `wait` polls the in-flight request; `fail_fast` returns 409 immediately |
 | `idempotency.wait-timeout` | `5s` | Max poll time before a `wait` conflict gives up with 409 |
